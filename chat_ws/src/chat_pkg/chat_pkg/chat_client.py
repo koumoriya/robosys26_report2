@@ -10,8 +10,10 @@ from std_msgs.msg import String
 
 class ChatClient(Node):
 
-    def __init__(self):
+    def __init__(self, username):
         super().__init__('chat_client')
+
+        self.username = username
 
         # メッセージを送信するPublisher
         self.publisher_ = self.create_publisher(
@@ -28,18 +30,19 @@ class ChatClient(Node):
             10
         )
 
-        self.get_logger().info('チャットを開始しました。/exit で終了します。')
+        self.get_logger().info(
+            f'{self.username} としてチャットを開始しました。'
+        )
 
     # メッセージを受信したときに実行する関数
     def listener_callback(self, msg):
-        print(f'\n受信: {msg.data}', flush=True)
-
+        print(f'\n{msg.data}', flush=True)
 
     # キーボードからメッセージを入力する関数
     def input_loop(self):
         while rclpy.ok():
             try:
-                text = input('> ')
+                text = input(f'{self.username}> ')
             except EOFError:
                 break
 
@@ -49,16 +52,22 @@ class ChatClient(Node):
 
             if text.strip():
                 msg = String()
-                msg.data = text
+                msg.data = f'{self.username}: {text}'
                 self.publisher_.publish(msg)
 
 
 def main(args=None):
     rclpy.init(args=args)
 
-    node = ChatClient()
+    # 起動時にユーザー名を入力
+    username = input('名前を入力してください: ').strip()
 
-    # 入力処理を別スレッドで実行する
+    if not username:
+        username = '匿名'
+
+    node = ChatClient(username)
+
+    # 入力処理を別スレッドで実行
     input_thread = threading.Thread(
         target=node.input_loop,
         daemon=True
