@@ -29,6 +29,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'chat_client = chat_pkg.chat_client:main',
         ],
     },
 )
