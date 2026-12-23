@@ -1,0 +1,9 @@
+# ROS 2 build files
+chat_ws/build/
+chat_ws/install/
+chat_ws/log/
+
+# Python cache files
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
