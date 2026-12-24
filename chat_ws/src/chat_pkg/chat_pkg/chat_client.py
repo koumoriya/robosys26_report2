@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import threading
+from datetime import datetime
 
 import rclpy
 from rclpy.node import Node
@@ -36,10 +37,10 @@ class ChatClient(Node):
 
     # メッセージを受信したときに実行する関数
     def listener_callback(self, msg):
-        # 自分が送信したメッセージは表示しない
-        own_prefix = f'{self.username}: '
+        # 自分のメッセージは表示しない
+        own_marker = f'] {self.username}: '
 
-        if msg.data.startswith(own_prefix):
+        if own_marker in msg.data:
             return
 
         # 現在の入力行を消す
@@ -48,7 +49,7 @@ class ChatClient(Node):
         # 相手のメッセージを表示
         print(msg.data, flush=True)
 
-        # 新しい入力欄を表示
+        # 入力欄を再表示
         print(f'{self.username}> ', end='', flush=True)
 
     # キーボードからメッセージを入力する関数
@@ -64,9 +65,17 @@ class ChatClient(Node):
                 break
 
             if text.strip():
+                # 送信時刻を取得
+                timestamp = datetime.now().strftime('%H:%M:%S')
+
+                # 名前・時刻・本文をまとめて送信
                 msg = String()
-                msg.data = f'{self.username}: {text}'
+                msg.data = f'[{timestamp}] {self.username}: {text}'
+
                 self.publisher_.publish(msg)
+
+                # 自分の画面にも送信メッセージを表示
+                print(msg.data, flush=True)
 
 
 def main(args=None):

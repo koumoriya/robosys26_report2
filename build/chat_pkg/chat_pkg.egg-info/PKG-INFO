@@ -1,0 +1,10 @@
+Metadata-Version: 2.1
+Name: chat-pkg
+Version: 0.0.0
+Summary: ROS 2 topic-based chat application.
+Author: Kou Moriyama
+Author-email: s25c1112ud@chibatech.ac.jp
+Maintainer: Kou Moriyama
+Maintainer-email: s25c1112ud@chibatech.ac.jp
+License: Apache-2.0
+Provides-Extra: test
