@@ -1,10 +1,9 @@
-
 # Copyright (c) 2026 Kou Moriyama
 # SPDX-License-Identifier: Apache-2.0
 
+from datetime import datetime
 import threading
 import time
-from datetime import datetime
 
 import rclpy
 from rclpy.node import Node
