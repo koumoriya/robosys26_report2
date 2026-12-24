@@ -36,7 +36,20 @@ class ChatClient(Node):
 
     # メッセージを受信したときに実行する関数
     def listener_callback(self, msg):
-        print(f'\n{msg.data}', flush=True)
+        # 自分が送信したメッセージは表示しない
+        own_prefix = f'{self.username}: '
+
+        if msg.data.startswith(own_prefix):
+            return
+
+        # 現在の入力行を消す
+        print('\r\033[2K', end='', flush=True)
+
+        # 相手のメッセージを表示
+        print(msg.data, flush=True)
+
+        # 新しい入力欄を表示
+        print(f'{self.username}> ', end='', flush=True)
 
     # キーボードからメッセージを入力する関数
     def input_loop(self):
