@@ -1,0 +1,55 @@
+
+# Copyright (c) 2026 Kou Moriyama
+# SPDX-License-Identifier: Apache-2.0
+
+name: ROS 2 Jazzy CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+
+    steps:
+      # GitHubのリポジトリを取得
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # ROS 2 Jazzyをインストール
+      - name: Set up ROS 2 Jazzy
+        uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+
+      # 必要なパッケージをインストール
+      - name: Install dependencies
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          cd chat_ws
+          rosdep update
+          rosdep install --from-paths src --ignore-src --rosdistro jazzy -r -y
+
+      # ROS 2パッケージをビルド
+      - name: Build package
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          cd chat_ws
+          colcon build --packages-select chat_pkg
+
+      # テストを実行
+      - name: Run tests
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          cd chat_ws
+          colcon test --packages-select chat_pkg --event-handlers console_direct+
+          colcon test-result --verbose
