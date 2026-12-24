@@ -1,0 +1,24 @@
+[1.084s] Invoking command in '/home/koou/robosys26_report2/chat_ws/src/chat_pkg': PYTHONPATH=/home/koou/robosys26_report2/build/chat_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/koou/robosys26_report2/install/chat_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/chat_pkg build --build-base /home/koou/robosys26_report2/build/chat_pkg/build install --record /home/koou/robosys26_report2/build/chat_pkg/install.log --install-scripts $base/lib/chat_pkg --single-version-externally-managed install_data
+[1.393s] running egg_info
+[1.415s] writing ../../../build/chat_pkg/chat_pkg.egg-info/PKG-INFO
+[1.416s] writing dependency_links to ../../../build/chat_pkg/chat_pkg.egg-info/dependency_links.txt
+[1.417s] writing entry points to ../../../build/chat_pkg/chat_pkg.egg-info/entry_points.txt
+[1.418s] writing requirements to ../../../build/chat_pkg/chat_pkg.egg-info/requires.txt
+[1.418s] writing top-level names to ../../../build/chat_pkg/chat_pkg.egg-info/top_level.txt
+[1.471s] reading manifest file '../../../build/chat_pkg/chat_pkg.egg-info/SOURCES.txt'
+[1.473s] writing manifest file '../../../build/chat_pkg/chat_pkg.egg-info/SOURCES.txt'
+[1.473s] running build
+[1.473s] running build_py
+[1.474s] copying chat_pkg/chat_client.py -> /home/koou/robosys26_report2/build/chat_pkg/build/lib/chat_pkg
+[1.474s] running install
+[1.482s] running install_lib
+[1.505s] copying /home/koou/robosys26_report2/build/chat_pkg/build/lib/chat_pkg/chat_client.py -> /home/koou/robosys26_report2/install/chat_pkg/lib/python3.12/site-packages/chat_pkg
+[1.505s] byte-compiling /home/koou/robosys26_report2/install/chat_pkg/lib/python3.12/site-packages/chat_pkg/chat_client.py to chat_client.cpython-312.pyc
+[1.508s] running install_data
+[1.508s] running install_egg_info
+[1.535s] removing '/home/koou/robosys26_report2/install/chat_pkg/lib/python3.12/site-packages/chat_pkg-0.0.0-py3.12.egg-info' (and everything under it)
+[1.536s] Copying ../../../build/chat_pkg/chat_pkg.egg-info to /home/koou/robosys26_report2/install/chat_pkg/lib/python3.12/site-packages/chat_pkg-0.0.0-py3.12.egg-info
+[1.541s] running install_scripts
+[1.699s] Installing chat_client script to /home/koou/robosys26_report2/install/chat_pkg/lib/chat_pkg
+[1.699s] writing list of installed files to '/home/koou/robosys26_report2/build/chat_pkg/install.log'
+[1.734s] Invoked command in '/home/koou/robosys26_report2/chat_ws/src/chat_pkg' returned '0': PYTHONPATH=/home/koou/robosys26_report2/build/chat_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/koou/robosys26_report2/install/chat_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/chat_pkg build --build-base /home/koou/robosys26_report2/build/chat_pkg/build install --record /home/koou/robosys26_report2/build/chat_pkg/install.log --install-scripts $base/lib/chat_pkg --single-version-externally-managed install_data

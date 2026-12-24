@@ -1,7 +1,9 @@
+
 # Copyright (c) 2026 Kou Moriyama
 # SPDX-License-Identifier: Apache-2.0
 
 import threading
+import time
 from datetime import datetime
 
 import rclpy
@@ -15,6 +17,8 @@ class ChatClient(Node):
         super().__init__('chat_client')
 
         self.username = username
+        self.join_announced = False
+        self.leaving = False
 
         # メッセージを送信するPublisher
         self.publisher_ = self.create_publisher(
@@ -35,9 +39,54 @@ class ChatClient(Node):
             f'{self.username} としてチャットを開始しました。'
         )
 
+        # 起動から1秒後に参加通知を送る
+        self.join_timer = self.create_timer(
+            1.0,
+            self.announce_join
+        )
+
+    # 通知メッセージを送信する
+    def send_notice(self, message):
+        timestamp = datetime.now().strftime('%H:%M:%S')
+
+        msg = String()
+        msg.data = (
+            f'[{timestamp}] [通知] '
+            f'{self.username} さんが{message}'
+        )
+
+        self.publisher_.publish(msg)
+
+    # 参加通知
+    def announce_join(self):
+        if self.join_announced or self.leaving:
+            return
+
+        self.join_announced = True
+        self.join_timer.cancel()
+
+        self.send_notice('参加しました')
+
+    # 退出通知
+    def announce_leave(self):
+        if self.leaving:
+            return
+
+        # 参加通知がまだの場合は先に送信
+        if not self.join_announced:
+            self.join_timer.cancel()
+            self.join_announced = True
+            self.send_notice('参加しました')
+
+        self.leaving = True
+        self.send_notice('退出しました')
+
+        # 通知が届く時間を確保
+        time.sleep(0.3)
+
     # メッセージを受信したときに実行する関数
     def listener_callback(self, msg):
-        # 自分のメッセージは表示しない
+        # 自分のチャットメッセージは表示しない
         own_marker = f'] {self.username}: '
 
         if own_marker in msg.data:
@@ -61,6 +110,7 @@ class ChatClient(Node):
                 break
 
             if text == '/exit':
+                self.announce_leave()
                 rclpy.shutdown()
                 break
 
@@ -74,7 +124,7 @@ class ChatClient(Node):
 
                 self.publisher_.publish(msg)
 
-                # 自分の画面にも送信メッセージを表示
+                # 自分の画面にも表示
                 print(msg.data, flush=True)
 
 
